@@ -187,7 +187,8 @@
     "pushNotSubscribed": "Ce téléphone n'est plus abonné. Réactive les notifications.",
     "pushFailed": "La notification n'a pas pu être envoyée. Réessaie dans un instant.",
     "exportFailed": "L'export a échoué. Réessaie dans un instant.",
-    "accountDeleteFailed": "La suppression du compte a échoué. Rien n'a été effacé ; réessaie dans un instant."
+    "accountDeleteFailed": "La suppression du compte a échoué. Rien n'a été effacé ; réessaie dans un instant.",
+    "nothingToSave": "Aucun exercice dans cette séance : rien à enregistrer."
   },
   "Home": {
     "greeting": "Bonjour {name}",
@@ -1378,7 +1379,13 @@
       "targetReps": "{sets} × {min}–{max} rép.",
       "targetSeconds": "{sets} × {min}–{max} s",
       "addSetShort": "Série",
-      "more": "Plus"
+      "more": "Plus",
+      "weighted": "Lesté",
+      "weightedLabel": "« {name} » lesté (avec une charge ajoutée)",
+      "weightedHint": "note les kg ajoutés",
+      "bodyweightHint": "poids du corps",
+      "bodyweightColumn": "Charge",
+      "bodyweightShort": "Poids du corps"
     },
     "history": {
       "title": "Historique",
@@ -1610,8 +1617,9 @@
       "bodyweight": "Sans matériel",
       "none": "Aucune alternative avec ces filtres. Cherche dans toute la bibliothèque.",
       "choosing": "…",
-      "libraryTitle": "Toute la bibliothèque",
-      "searchLibrary": "Chercher dans toute la bibliothèque"
+      "libraryTitle": "Tous les exercices",
+      "searchLibrary": "Chercher dans toute la bibliothèque",
+      "suggestions": "Suggestions"
     },
     "addToSession": {
       "title": "Ajouter un exercice",
@@ -1632,7 +1640,27 @@
       "other": "Autre date…"
     },
     "myWorkouts": "Mes séances types",
-    "startNamed": "Démarrer « {name} »"
+    "startNamed": "Démarrer « {name} »",
+    "position": {
+      "label": "Déplacer « {name} » à la position…",
+      "short": "Place {position}/{count}",
+      "current": "{position}. {name} (ici)",
+      "first": "1. En premier, avant {name}",
+      "last": "{position}. En dernier, après {name}",
+      "option": "{position}. À la place de {name}"
+    },
+    "saveSession": {
+      "title": "Enregistrer cette séance",
+      "lead": "Garde les changements d'aujourd'hui (exercices, ordre, séries, repos) pour les prochaines fois.",
+      "update": "Mettre à jour « {name} »",
+      "updated": "« {name} » est à jour : la prochaine séance reprendra ces exercices.",
+      "newName": "Nom de la séance type",
+      "newNameOther": "Ou en faire une nouvelle séance type",
+      "copyName": "{name} (modifiée)",
+      "create": "Créer la séance type",
+      "created": "Séance type créée, retrouve-la dans Séances.",
+      "saving": "Enregistrement…"
+    }
   },
   "Bmi": {
     "title": "IMC (indice de masse corporelle)",

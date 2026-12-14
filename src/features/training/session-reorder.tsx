@@ -13,24 +13,19 @@ import {
 import { useFormMessages } from "@/components/forms/use-form-messages";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { moveSessionExerciseAction } from "./actions";
+import { moveSessionExerciseAction, moveSessionExerciseToAction } from "./actions";
+import { PositionSelect } from "./position-select";
+import { type Move, reorder } from "./reorder";
 
-type Direction = -1 | 1;
-
-const Order = createContext<{ order: string[]; move: (id: string, direction: Direction) => void }>({
+const Order = createContext<{
+  order: string[];
+  names: Map<string, string>;
+  move: (change: Move) => void;
+}>({
   order: [],
+  names: new Map(),
   move: () => {},
 });
-
-function reorder(order: string[], id: string, direction: Direction): string[] {
-  const from = order.indexOf(id);
-  const to = from + direction;
-  if (from < 0 || to < 0 || to >= order.length) return order;
-  const next = [...order];
-  next.splice(from, 1);
-  next.splice(to, 0, id);
-  return next;
-}
 
 /**
  * Liste des exercices de la séance, réordonnable : l'exercice monte ou
@@ -41,29 +36,29 @@ function reorder(order: string[], id: string, direction: Direction): string[] {
 export function ReorderableSessionList({
   items,
 }: {
-  items: { id: string; className?: string; node: ReactNode }[];
+  items: { id: string; name: string; className?: string; node: ReactNode }[];
 }) {
   const messages = useFormMessages();
   const serverOrder = items.map((item) => item.id);
-  const [order, applyMove] = useOptimistic(
-    serverOrder,
-    (current: string[], change: { id: string; direction: Direction }) =>
-      reorder(current, change.id, change.direction),
-  );
+  const [order, applyMove] = useOptimistic(serverOrder, reorder);
   const [error, setError] = useState<string | null>(null);
   const byId = new Map(items.map((item) => [item.id, item]));
+  const names = new Map(items.map((item) => [item.id, item.name]));
 
-  const move = (id: string, direction: Direction) => {
+  const move = (change: Move) => {
     setError(null);
     startTransition(async () => {
-      applyMove({ id, direction });
-      const result = await moveSessionExerciseAction(id, direction);
+      applyMove(change);
+      const result =
+        "position" in change
+          ? await moveSessionExerciseToAction(change.id, change.position)
+          : await moveSessionExerciseAction(change.id, change.direction);
       if (!result.ok) setError(result.formError ?? "generic");
     });
   };
 
   return (
-    <Order.Provider value={{ order, move }}>
+    <Order.Provider value={{ order, names, move }}>
       {error ? (
         <Alert variant="error" className="mb-3">
           {messages.error(error)}
@@ -83,20 +78,29 @@ export function ReorderableSessionList({
   );
 }
 
-/** Boutons ▲ ▼ d'un exercice (désactivés aux extrémités de la liste). */
+/**
+ * Déplacer un exercice : ▲ ▼ pour un pas, et la liste « Position » pour
+ * l'envoyer directement n'importe où (du premier au dernier en un geste).
+ */
 export function MoveButtons({ itemId, name }: { itemId: string; name: string }) {
   const t = useTranslations("Training");
-  const { order, move } = useContext(Order);
+  const { order, names, move } = useContext(Order);
   const index = order.indexOf(itemId);
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex flex-wrap items-center gap-0.5">
+      <PositionSelect
+        name={name}
+        index={index}
+        names={order.map((id) => names.get(id) ?? "")}
+        onChange={(position) => move({ id: itemId, position })}
+      />
       <Button
         type="button"
         size="icon"
         variant="ghost"
         className="size-9 text-muted-foreground"
         disabled={index <= 0}
-        onClick={() => move(itemId, -1)}
+        onClick={() => move({ id: itemId, direction: -1 })}
         aria-label={t("moveUp", { name })}
         title={t("moveUp", { name })}
       >
@@ -108,7 +112,7 @@ export function MoveButtons({ itemId, name }: { itemId: string; name: string }) 
         variant="ghost"
         className="size-9 text-muted-foreground"
         disabled={index < 0 || index >= order.length - 1}
-        onClick={() => move(itemId, 1)}
+        onClick={() => move({ id: itemId, direction: 1 })}
         aria-label={t("moveDown", { name })}
         title={t("moveDown", { name })}
       >

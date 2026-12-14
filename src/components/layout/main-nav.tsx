@@ -97,7 +97,11 @@ function BottomNavList({ pathname }: { pathname: string | null }) {
                     active ? "bg-primary" : "bg-transparent",
                   )}
                 />
-                <Icon aria-hidden="true" className="size-[1.375rem]" strokeWidth={active ? 2.25 : 1.75} />
+                <Icon
+                  aria-hidden="true"
+                  className="size-[1.375rem]"
+                  strokeWidth={active ? 2.25 : 1.75}
+                />
                 {t(key)}
               </Link>
             </li>

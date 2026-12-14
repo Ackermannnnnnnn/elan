@@ -1718,6 +1718,18 @@ export type Database = {
         Args: { p_item_id: string; p_direction: string };
         Returns: string;
       };
+      move_session_exercise_to: {
+        Args: { p_item_id: string; p_position: number };
+        Returns: string;
+      };
+      move_workout_exercise_to: {
+        Args: { p_item_id: string; p_position: number };
+        Returns: string;
+      };
+      save_session_to_workout: {
+        Args: { p_session_id: string; p_workout_id: string };
+        Returns: string;
+      };
       search_foods: {
         Args: { search: string; max_results?: number };
         Returns: Database["public"]["Tables"]["foods"]["Row"][];

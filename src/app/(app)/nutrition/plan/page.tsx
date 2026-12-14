@@ -143,12 +143,15 @@ export default async function MealPlanPage({ searchParams }: PageProps<"/nutriti
     Number.isInteger(requestedDay) && requestedDay >= 0 && requestedDay <= 6
       ? requestedDay
       : todayIndex;
-  const dayHref = (index: number) => `${mealPlanUrl(week)}${mealPlanUrl(week).includes("?") ? "&" : "?"}jour=${index}`;
+  const dayHref = (index: number) =>
+    `${mealPlanUrl(week)}${mealPlanUrl(week).includes("?") ? "&" : "?"}jour=${index}`;
   const day = days.find((candidate) => candidate.dayIndex === selected);
   const date = addDays(week, selected);
   const dayItems = items
     .filter((item) => item.day_index === selected)
-    .sort((x, y) => MEAL_SLOTS.indexOf(x.meal_slot as never) - MEAL_SLOTS.indexOf(y.meal_slot as never));
+    .sort(
+      (x, y) => MEAL_SLOTS.indexOf(x.meal_slot as never) - MEAL_SLOTS.indexOf(y.meal_slot as never),
+    );
   const offTarget =
     day && targetKcal > 0 && Math.abs(day.kcal - targetKcal) > targetKcal * DAY_TOLERANCE;
   const lowProtein = day && targetProtein > 0 && day.proteinG < targetProtein * 0.8;
@@ -172,7 +175,9 @@ export default async function MealPlanPage({ searchParams }: PageProps<"/nutriti
               aria-label={dayLabel(dayDate)}
               className={cn(
                 "flex flex-col items-center rounded-control py-2 leading-tight",
-                current ? "bg-kitchen text-primary-foreground" : "bg-surface hover:bg-surface-muted",
+                current
+                  ? "bg-kitchen text-primary-foreground"
+                  : "bg-surface hover:bg-surface-muted",
               )}
             >
               <span className="text-xs font-semibold">
@@ -182,7 +187,10 @@ export default async function MealPlanPage({ searchParams }: PageProps<"/nutriti
                 })}
               </span>
               <span className="font-condensed text-lg font-extrabold tabular-nums">
-                {format.dateTime(new Date(`${dayDate}T12:00:00Z`), { day: "numeric", timeZone: "UTC" })}
+                {format.dateTime(new Date(`${dayDate}T12:00:00Z`), {
+                  day: "numeric",
+                  timeZone: "UTC",
+                })}
               </span>
               {dayDate === today ? (
                 <span

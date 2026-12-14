@@ -33,7 +33,7 @@ export async function NutritionTabs({
         {action}
       </div>
       <SegmentedLinks
-      label={t("label")}
+        label={t("label")}
         className="-mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0"
         items={TABS.map((tab) => ({
           href: tab.href,

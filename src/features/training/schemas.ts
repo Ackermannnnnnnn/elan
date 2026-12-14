@@ -61,6 +61,10 @@ export const workoutSchema = z.object({
 });
 export type WorkoutFormValues = z.input<typeof workoutSchema>;
 
+/** Nom de la nouvelle séance type créée depuis une séance. */
+export const saveSessionSchema = z.object({ name: label(120) });
+export type SaveSessionFormValues = z.input<typeof saveSessionSchema>;
+
 export const prescriptionSchema = z
   .object({
     sets: requiredNumber({ min: 1, max: 12, integer: true }),

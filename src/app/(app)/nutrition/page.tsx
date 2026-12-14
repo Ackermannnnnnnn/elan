@@ -178,7 +178,6 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
             goalMl={preferences?.daily_water_goal_ml ?? null}
           />
         ) : null}
-
       </div>
     </>
   );

@@ -16,7 +16,9 @@ export function PageHeader({
         <h1 className="font-condensed text-[2rem] leading-[1.05] font-extrabold lg:text-[2.5rem]">
           {title}
         </h1>
-        {lead ? <p className="mt-1 max-w-[60ch] text-[0.9375rem] text-muted-foreground">{lead}</p> : null}
+        {lead ? (
+          <p className="mt-1 max-w-[60ch] text-[0.9375rem] text-muted-foreground">{lead}</p>
+        ) : null}
       </div>
       {action}
     </header>

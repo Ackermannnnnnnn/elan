@@ -179,7 +179,6 @@
 }
 
 @layer base {
-
   /* Focus clavier visible partout, y compris sur les éléments personnalisés. */
   :focus-visible {
     outline: 2px solid var(--ring);

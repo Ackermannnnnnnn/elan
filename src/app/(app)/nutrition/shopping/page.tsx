@@ -166,7 +166,10 @@ export default async function ShoppingPage({ searchParams }: PageProps<"/nutriti
             aria-labelledby={`aisle-${group.key}`}
             className="overflow-hidden rounded-card bg-surface"
           >
-            <h2 id={`aisle-${group.key}`} className="px-4 pt-3 pb-1.5 text-base font-bold text-kitchen">
+            <h2
+              id={`aisle-${group.key}`}
+              className="px-4 pt-3 pb-1.5 text-base font-bold text-kitchen"
+            >
               {t(`aisle.${group.key}`)}
             </h2>
             <ul className="border-t border-border">
@@ -178,7 +181,9 @@ export default async function ShoppingPage({ searchParams }: PageProps<"/nutriti
         ))}
 
         <details className="rounded-card bg-surface">
-          <summary className="cursor-pointer px-4 py-3.5 font-semibold">{t("manual.title")}</summary>
+          <summary className="cursor-pointer px-4 py-3.5 font-semibold">
+            {t("manual.title")}
+          </summary>
           <div className="px-4 pb-4">
             <ManualItemForm action={addManualItemAction.bind(null, week)} />
           </div>
@@ -227,14 +232,21 @@ async function ShoppingRow({ item, quantity }: { item: ShoppingItem; quantity: s
             aria-hidden="true"
             className={cn(
               "flex size-6 items-center justify-center rounded-full border-2",
-              item.is_checked ? "border-kitchen bg-kitchen text-primary-foreground" : "border-border-strong",
+              item.is_checked
+                ? "border-kitchen bg-kitchen text-primary-foreground"
+                : "border-border-strong",
             )}
           >
             {item.is_checked ? <Check className="size-4" strokeWidth={3} /> : null}
           </span>
         </ActionButton>
         <div className="min-w-0 flex-1">
-          <p className={cn("leading-snug font-medium", item.is_checked && "text-muted-foreground line-through")}>
+          <p
+            className={cn(
+              "leading-snug font-medium",
+              item.is_checked && "text-muted-foreground line-through",
+            )}
+          >
             {item.name}
           </p>
           <p className="text-sm text-muted-foreground tabular-nums">

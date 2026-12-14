@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { UnitInput } from "@/components/ui/unit-input";
 import type { ActionResult } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
+import { useLoadMode } from "./load-mode";
 import type { PlanItem } from "@/domain/session-flow";
 import { restAlarmEnabled, scheduleRestAlarm } from "@/features/notifications/push-client";
 import {
@@ -503,6 +504,7 @@ export function SetRow({
 }) {
   const t = useTranslations("Training.session");
   const messages = useFormMessages();
+  const { bodyweight } = useLoadMode();
   // Affichage immédiat : la série passe au vert et le repos démarre sans
   // attendre le serveur ; en cas d'échec, on revient en arrière.
   const [optimistic, setOptimistic] = useState(false);
@@ -532,8 +534,10 @@ export function SetRow({
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     unlockAudio();
+    // Poids du corps : aucune charge enregistrée.
+    if (bodyweight) form.setValue("weightKg", "");
     // Champs vides : on valide les valeurs proposées.
-    if (form.getValues("weightKg") === "" && proposed.weightKg !== "") {
+    else if (form.getValues("weightKg") === "" && proposed.weightKg !== "") {
       form.setValue("weightKg", proposed.weightKg);
     }
     if (form.getValues("reps") === "" && proposed.reps !== "") {
@@ -561,18 +565,29 @@ export function SetRow({
           {setNumber}
         </span>
         <div>
-          <label htmlFor={weightId} className="sr-only">
-            {perHand
-              ? t("weightLabelPerHand", { number: setNumber })
-              : t("weightLabel", { number: setNumber })}
-          </label>
-          <UnitInput
-            id={weightId}
-            unit={perHand ? t("kgPerHand") : "kg"}
-            placeholder={proposed.weightKg}
-            disabled={disabled}
-            {...form.register("weightKg")}
-          />
+          {bodyweight ? null : (
+            <label htmlFor={weightId} className="sr-only">
+              {perHand
+                ? t("weightLabelPerHand", { number: setNumber })
+                : t("weightLabel", { number: setNumber })}
+            </label>
+          )}
+          {bodyweight ? (
+            <p
+              id={weightId}
+              className="flex h-11 items-center truncate rounded-control bg-surface-muted px-2.5 text-[0.8125rem] whitespace-nowrap text-muted-foreground"
+            >
+              {t("bodyweightShort")}
+            </p>
+          ) : (
+            <UnitInput
+              id={weightId}
+              unit={perHand ? t("kgPerHand") : "kg"}
+              placeholder={proposed.weightKg}
+              disabled={disabled}
+              {...form.register("weightKg")}
+            />
+          )}
           <FieldError name="weightKg" />
         </div>
         <div>

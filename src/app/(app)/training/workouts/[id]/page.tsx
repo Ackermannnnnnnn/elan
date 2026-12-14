@@ -35,6 +35,7 @@ import {
 } from "@/features/training/actions";
 import { demoFor } from "@/features/training/demo";
 import { MovementDemo } from "@/features/training/movement-demo";
+import { WorkoutPosition } from "@/features/training/workout-position";
 import { PrescriptionForm } from "@/features/training/prescription-form";
 import { RestPicker } from "@/features/training/rest-picker";
 import { addExercisesUrl, exerciseUrl, replaceUrl, sessionUrl } from "@/features/training/urls";
@@ -200,7 +201,13 @@ export default async function WorkoutPage({ params }: PageProps<"/training/worko
                         ) : null}
                       </div>
                     </div>
-                    <div className="flex items-center">
+                    <div className="flex items-center gap-0.5">
+                      <WorkoutPosition
+                        itemId={item.id}
+                        name={exercise.name}
+                        index={index}
+                        names={workout.exercises.map((other) => other.exercise?.name ?? "")}
+                      />
                       <ActionButton
                         action={moveWorkoutExerciseAction.bind(null, item.id, -1)}
                         pendingLabel=""

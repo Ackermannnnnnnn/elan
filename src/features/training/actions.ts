@@ -22,7 +22,10 @@ import {
   logSet,
   moveOccurrence,
   moveSessionExercise,
+  moveSessionExerciseTo,
+  saveSessionToWorkout,
   moveWorkoutExercise,
+  moveWorkoutExerciseTo,
   pauseSession,
   planWorkout,
   removeLastSet,
@@ -65,6 +68,8 @@ import {
   type SetFormValues,
   setupSchema,
   type SetupFormValues,
+  type SaveSessionFormValues,
+  saveSessionSchema,
   type WorkoutFormValues,
   workoutSchema,
 } from "./schemas";
@@ -336,6 +341,21 @@ export async function moveWorkoutExerciseAction(
   );
 }
 
+/** Place un exercice de la séance type à une position (1 = premier). */
+export async function moveWorkoutExerciseToAction(
+  itemId: string,
+  position: number,
+): Promise<ActionResult<string>> {
+  return runAction(
+    z.object({ itemId: uuid, position: z.number().int().min(1).max(100) }),
+    { itemId, position },
+    async (values) => {
+      await moveWorkoutExerciseTo(values.itemId, values.position);
+      refresh();
+    },
+  );
+}
+
 export async function updatePrescriptionAction(
   itemId: string,
   input: PrescriptionFormValues,
@@ -547,6 +567,54 @@ export async function moveSessionExerciseAction(
     { itemId, direction },
     async (values) => {
       revalidatePath(sessionUrl(await moveSessionExercise(values.itemId, values.direction)));
+    },
+  );
+}
+
+/** Recopie la séance dans sa séance type d'origine (changements gardés). */
+export async function saveSessionToWorkoutAction(
+  sessionId: string,
+  workoutId: string,
+): Promise<ActionResult<string>> {
+  return runAction(
+    z.object({ sessionId: uuid, workoutId: uuid }),
+    { sessionId, workoutId },
+    async (values) => {
+      await saveSessionToWorkout({
+        sessionId: values.sessionId,
+        target: { workoutId: values.workoutId },
+      });
+      refresh();
+    },
+  );
+}
+
+/** Enregistre la séance comme nouvelle séance type. */
+export async function saveSessionAsWorkoutAction(
+  sessionId: string,
+  input: SaveSessionFormValues,
+): Promise<ActionResult<string>> {
+  if (!uuid.safeParse(sessionId).success) return { ok: false, formError: "itemNotFound" };
+  const t = await getTranslations("Training");
+  return runAction(saveSessionSchema, input, async (values) => {
+    await saveSessionToWorkout({
+      sessionId,
+      target: { name: values.name, programName: t("manualProgram") },
+    });
+    refresh();
+  });
+}
+
+/** Place un exercice de la séance en cours à une position (1 = premier). */
+export async function moveSessionExerciseToAction(
+  itemId: string,
+  position: number,
+): Promise<ActionResult<string>> {
+  return runAction(
+    z.object({ itemId: uuid, position: z.number().int().min(1).max(100) }),
+    { itemId, position },
+    async (values) => {
+      revalidatePath(sessionUrl(await moveSessionExerciseTo(values.itemId, values.position)));
     },
   );
 }

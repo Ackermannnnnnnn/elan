@@ -75,6 +75,14 @@ Ce qui fonctionne aujourd'hui :
   ou aussi dans le programme, faire un exercice plus tard, réordonner, ajouter
   ou passer un exercice, supersets (dans la séance type ou en direct), notes
   rappelées la fois suivante, chrono pour les exercices tenus, séance libre.
+- **Garder ses changements** : « Enregistrer cette séance » recopie la séance du
+  jour (exercices, ordre, séries, repos, supersets) dans sa séance type ou dans
+  une nouvelle. Un exercice se place directement à n'importe quelle position
+  (liste « Place n/N »), en séance comme dans la séance type.
+- **Changer un exercice** : quelques suggestions, puis toute la bibliothèque,
+  ouverte sur le même muscle, avec un geste pour passer à un autre muscle.
+- **Poids du corps** : dips, tractions, pompes… se notent en répétitions seules ;
+  la case « Lesté » ajoute la charge.
 
 - **Habitudes** : repas notés, hydratation, marche, sommeil, séances par
   semaine — calculées depuis ce qui est déjà enregistré (seul le sommeil se

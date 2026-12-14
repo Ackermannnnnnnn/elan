@@ -105,9 +105,7 @@ export async function TodaySession({
     body = (
       <p className="mt-2 flex items-center gap-2 text-ink-muted">
         <Check aria-hidden="true" className="size-4 text-success" />
-        {upcoming
-          ? t("next", { day: weekday(upcoming.date), name: upcoming.name })
-          : t("wellDone")}
+        {upcoming ? t("next", { day: weekday(upcoming.date), name: upcoming.name }) : t("wellDone")}
       </p>
     );
     action = done.sessionId ? (

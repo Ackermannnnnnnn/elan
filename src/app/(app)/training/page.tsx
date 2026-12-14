@@ -64,7 +64,7 @@ export default async function TrainingPage({ searchParams }: PageProps<"/trainin
   const weekHref = (monday: string) =>
     monday === currentWeek ? ROUTES.training : `${ROUTES.training}?semaine=${monday}`;
   const workoutById = new Map(week.workouts.map((workout) => [workout.id, workout]));
-  
+
   const startButton = (entry: WeekEntry, primary: boolean) => {
     if (active || !entry.workoutId) return null;
     const workout = workoutById.get(entry.workoutId);
@@ -241,8 +241,7 @@ export default async function TrainingPage({ searchParams }: PageProps<"/trainin
         </div>
       </div>
 
-      {active &&
-      !week.days.some((day) => day.entries.some((entry) => entry.kind === "active")) ? (
+      {active && !week.days.some((day) => day.entries.some((entry) => entry.kind === "active")) ? (
         <Link
           href={sessionUrl(active.id)}
           className="mb-4 flex items-center gap-3 rounded-card bg-ink p-4 text-ink-foreground"

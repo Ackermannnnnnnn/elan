@@ -43,6 +43,10 @@ import {
 } from "@/features/training/actions";
 import { DiscardSessionButton, FinishForm, NoteForm } from "@/features/training/session-controls";
 import { ElapsedTime, KeepScreenOn, SessionPlanSync, SetRow } from "@/features/training/session-ui";
+import { LoadColumnLabel } from "@/features/training/load-mode";
+import { MaybeBodyweight } from "@/features/training/maybe-bodyweight";
+import { SaveSessionPanel } from "@/features/training/save-session";
+import { isBodyweightExercise, startsWeighted } from "@/domain/bodyweight";
 import { MoveButtons, ReorderableSessionList } from "@/features/training/session-reorder";
 import { demoFor } from "@/features/training/demo";
 import { MovementDemo } from "@/features/training/movement-demo";
@@ -207,9 +211,7 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
 
   // L'exercice en cours : le premier, dans l'ordre, qui a encore des séries.
   // Lui seul est ouvert ; les autres tiennent sur une ligne (on les ouvre d'un geste).
-  const currentIndex = exercises.findIndex((entry) =>
-    entry.sets.some((set) => !set.completed_at),
-  );
+  const currentIndex = exercises.findIndex((entry) => entry.sets.some((set) => !set.completed_at));
 
   return (
     <>
@@ -276,6 +278,7 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
             const { item, exercise, target, suggestion } = entry;
             const timed = exercise.is_timed;
             const perHand = exercise.load_basis === "per_hand";
+            const bodyweight = !timed && isBodyweightExercise(exercise);
             const label = labels[index];
             const linkedToNext = Boolean(label) && item.superset_with_next && index < count - 1;
             const remaining = entry.sets.filter((set) => !set.completed_at).length;
@@ -311,6 +314,7 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
                 });
             return {
               id: item.id,
+              name: exercise.name,
               className: cn(linkedToNext ? "mb-0" : "mb-2"),
               node: (
                 <>
@@ -392,52 +396,66 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
                         </p>
                       ) : null}
 
-                      {entry.sets.length > 0 ? (
-                        <div className="grid grid-cols-[2rem_1fr_1fr_auto] gap-2 px-2 text-xs font-semibold text-muted-foreground">
-                          <span>{tSession("set")}</span>
-                          <span>{perHand ? tSession("weightPerHand") : tSession("weight")}</span>
-                          <span>{timed ? tSession("seconds") : tSession("reps")}</span>
-                          <span className="w-11" />
-                        </div>
-                      ) : (
-                        <p className="px-1 text-sm text-muted-foreground">{tSession("stopped")}</p>
-                      )}
-                      <div className="flex flex-col">
-                        {entry.sets.map((set) => {
-                          const values = proposedValues(
-                            entry.sets.map((other) => ({
-                              setNumber: other.set_number,
-                              done: Boolean(other.completed_at),
-                              weightKg: other.weight_kg,
-                              reps: other.reps,
-                            })),
-                            set.set_number,
-                            target_,
-                          );
-                          return (
-                            <SetRow
-                              key={set.id}
-                              setId={set.id}
-                              setNumber={set.set_number}
-                              timed={timed}
-                              perHand={perHand}
-                              done={Boolean(set.completed_at)}
-                              initial={{
-                                weightKg: decimal(set.weight_kg),
-                                reps: set.reps === null ? "" : String(set.reps),
-                              }}
-                              proposed={{
-                                weightKg: values?.weightKg ? decimal(values.weightKg) : "",
-                                reps: values?.reps ? String(values.reps) : "",
-                              }}
-                              sessionId={session.id}
-                              itemId={item.id}
-                              disabled={paused}
-                              action={logSetAction.bind(null, set.id)}
+                      <MaybeBodyweight
+                        enabled={bodyweight}
+                        exerciseId={exercise.id}
+                        name={exercise.name}
+                        defaultWeighted={startsWeighted([
+                          ...entry.sets.map((set) => set.weight_kg),
+                          ...entry.previous.map((set) => set.weightKg),
+                        ])}
+                      >
+                        {entry.sets.length > 0 ? (
+                          <div className="grid grid-cols-[2rem_1fr_1fr_auto] gap-2 px-2 text-xs font-semibold text-muted-foreground">
+                            <span>{tSession("set")}</span>
+                            <LoadColumnLabel
+                              fallback={perHand ? tSession("weightPerHand") : tSession("weight")}
                             />
-                          );
-                        })}
-                      </div>
+                            <span>{timed ? tSession("seconds") : tSession("reps")}</span>
+                            <span className="w-11" />
+                          </div>
+                        ) : (
+                          <p className="px-1 text-sm text-muted-foreground">
+                            {tSession("stopped")}
+                          </p>
+                        )}
+                        <div className="flex flex-col">
+                          {entry.sets.map((set) => {
+                            const values = proposedValues(
+                              entry.sets.map((other) => ({
+                                setNumber: other.set_number,
+                                done: Boolean(other.completed_at),
+                                weightKg: other.weight_kg,
+                                reps: other.reps,
+                              })),
+                              set.set_number,
+                              target_,
+                            );
+                            return (
+                              <SetRow
+                                key={set.id}
+                                setId={set.id}
+                                setNumber={set.set_number}
+                                timed={timed}
+                                perHand={perHand}
+                                done={Boolean(set.completed_at)}
+                                initial={{
+                                  weightKg: decimal(set.weight_kg),
+                                  reps: set.reps === null ? "" : String(set.reps),
+                                }}
+                                proposed={{
+                                  weightKg: values?.weightKg ? decimal(values.weightKg) : "",
+                                  reps: values?.reps ? String(values.reps) : "",
+                                }}
+                                sessionId={session.id}
+                                itemId={item.id}
+                                disabled={paused}
+                                action={logSetAction.bind(null, set.id)}
+                              />
+                            );
+                          })}
+                        </div>
+                      </MaybeBodyweight>
 
                       {/* Les gestes fréquents, sur une ligne. Le reste est dans « Plus ». */}
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -511,7 +529,9 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
                                 ) : (
                                   <Link2 aria-hidden="true" />
                                 )}
-                                {item.superset_with_next ? tSession("unlink") : tSession("linkShort")}
+                                {item.superset_with_next
+                                  ? tSession("unlink")
+                                  : tSession("linkShort")}
                               </ActionButton>
                             ) : null}
                             {remaining > 0 ? (
@@ -533,7 +553,9 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
                                 variant="ghost"
                                 size="sm"
                               >
-                                {doneCount > 0 ? tSession("stopExercise") : tSession("skipExercise")}
+                                {doneCount > 0
+                                  ? tSession("stopExercise")
+                                  : tSession("skipExercise")}
                               </ActionButton>
                             ) : null}
                             <Button asChild variant="ghost" size="sm">
@@ -573,7 +595,15 @@ export default async function SessionPage({ params }: PageProps<"/training/sessi
         </Button>
       </div>
 
-      <section id="finish" className="mt-6 scroll-mt-16 rounded-card bg-surface p-4 sm:p-5">
+      <div className="mt-6">
+        <SaveSessionPanel
+          sessionId={session.id}
+          workout={session.workout_id ? { id: session.workout_id, name: session.name } : null}
+          sessionName={session.name}
+        />
+      </div>
+
+      <section id="finish" className="mt-3 scroll-mt-16 rounded-card bg-surface p-4 sm:p-5">
         <h2 className="mb-3 text-lg font-bold">{tSession("finishTitle")}</h2>
         <FinishForm sessionId={session.id} action={finishSessionAction.bind(null, session.id)} />
       </section>

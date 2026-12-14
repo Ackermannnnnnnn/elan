@@ -639,6 +639,20 @@ export async function moveWorkoutExercise(itemId: string, direction: -1 | 1): Pr
   }
 }
 
+/** Place un exercice de la séance type à une position (1 = premier), en une requête. */
+export async function moveWorkoutExerciseTo(itemId: string, position: number): Promise<string> {
+  const { supabase } = await getDb();
+  const { data, error } = await supabase.rpc("move_workout_exercise_to", {
+    p_item_id: itemId,
+    p_position: position,
+  });
+  if (error) {
+    if (error.message.includes("itemNotFound")) throw new DataError("itemNotFound");
+    fail("moveWorkoutExerciseTo", error, "saveFailed");
+  }
+  return data;
+}
+
 /** Séries, répétitions (ou secondes) et repos d'un exercice de séance. */
 /** Temps de repos d'un exercice de la séance type. */
 export async function setWorkoutRest(itemId: string, seconds: number): Promise<void> {
@@ -1527,6 +1541,56 @@ export async function moveSessionExercise(
   });
   if (error) sessionEditError("moveSessionExercise", error);
   return data;
+}
+
+/** Place un exercice de la séance en cours à une position (1 = premier), en une requête. */
+export async function moveSessionExerciseTo(itemId: string, position: number): Promise<string> {
+  const { supabase } = await getDb();
+  const { data, error } = await supabase.rpc("move_session_exercise_to", {
+    p_item_id: itemId,
+    p_position: position,
+  });
+  if (error) sessionEditError("moveSessionExerciseTo", error);
+  return data;
+}
+
+/**
+ * Garde les changements faits pendant la séance : la séance type d'origine
+ * (`workoutId`) ou une nouvelle (`name`) reprend ses exercices, leur ordre,
+ * le nombre de séries, les repos et les supersets. Renvoie la séance type.
+ */
+export async function saveSessionToWorkout(input: {
+  sessionId: string;
+  target: { workoutId: string } | { name: string; programName: string };
+}): Promise<string> {
+  const { supabase } = await getDb();
+  const created = "name" in input.target;
+  const workoutId =
+    "workoutId" in input.target
+      ? input.target.workoutId
+      : await createWorkout({
+          name: input.target.name,
+          weekday: null,
+          programName: input.target.programName,
+        });
+  const { error } = await supabase.rpc("save_session_to_workout", {
+    p_session_id: input.sessionId,
+    p_workout_id: workoutId,
+  });
+  if (error) {
+    // Rien de recopié : pas de séance type vide qui traîne.
+    if (created) await deleteWorkout(workoutId).catch(() => {});
+    if (error.code === "P0002") throw new DataError("itemNotFound");
+    if (error.code === "P0001" && error.message === "tooManyExercises") {
+      throw new DataError("tooManyExercises");
+    }
+    if (error.code === "P0001" && error.message === "emptySession") {
+      throw new DataError("nothingToSave");
+    }
+    fail("saveSessionToWorkout", error, "saveFailed");
+  }
+  await refreshWorkoutMinutes(workoutId);
+  return workoutId;
 }
 
 /** Enchaîne (ou sépare) un exercice avec le suivant, pendant la séance. */

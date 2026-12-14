@@ -109,16 +109,18 @@ export default async function TodayPage() {
   const latest = weights.at(-1);
   const latestAverage = trend.at(-1);
   const weekAgo = trend.filter((point) => point.date <= addDays(today, -7)).at(-1);
-  const change =
-    latestAverage && weekAgo ? latestAverage.averageKg - weekAgo.averageKg : null;
+  const change = latestAverage && weekAgo ? latestAverage.averageKg - weekAgo.averageKg : null;
   const weighedToday = latest?.measured_on === today;
 
   // Menu du jour (plan de la semaine) et courses restantes.
   const dayIndex = diffDays(weekStart, today);
   const menu = (plan?.items ?? [])
     .filter((item) => item.day_index === dayIndex)
-    .sort((a, b) => MEAL_SLOTS.indexOf(a.meal_slot as never) - MEAL_SLOTS.indexOf(b.meal_slot as never));
-  const toBuy = shopping?.items.filter((item) => !item.is_checked && !item.already_owned).length ?? 0;
+    .sort(
+      (a, b) => MEAL_SLOTS.indexOf(a.meal_slot as never) - MEAL_SLOTS.indexOf(b.meal_slot as never),
+    );
+  const toBuy =
+    shopping?.items.filter((item) => !item.is_checked && !item.already_owned).length ?? 0;
 
   const eaten = sumMacros(
     entries.map((entry) => ({
@@ -243,9 +245,7 @@ export default async function TodayPage() {
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="tabular-nums">
-                <span className="font-condensed text-2xl font-extrabold">
-                  {number(eaten.kcal)}
-                </span>
+                <span className="font-condensed text-2xl font-extrabold">{number(eaten.kcal)}</span>
                 {targets ? (
                   <span className="text-muted-foreground">
                     {" "}
