@@ -30,8 +30,8 @@ function SidebarNavList({ pathname }: { pathname: string | null }) {
   return (
     <nav aria-label={t("label")}>
       <ul className="flex flex-col gap-1">
-        {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
-          const active = pathname !== null && isActivePath(pathname, href);
+        {NAV_ITEMS.map(({ key, href, section, icon: Icon }) => {
+          const active = pathname !== null && isActivePath(pathname, section);
           return (
             <li key={key}>
               <Link
@@ -76,27 +76,28 @@ function BottomNavList({ pathname }: { pathname: string | null }) {
       aria-label={t("label")}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
-        {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
-          const active = pathname !== null && isActivePath(pathname, href);
+      <ul className="mx-auto grid max-w-lg grid-cols-4">
+        {NAV_ITEMS.map(({ key, href, section, icon: Icon }) => {
+          const active = pathname !== null && isActivePath(pathname, section);
           return (
             <li key={key}>
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium transition-colors",
-                  active ? "font-semibold text-primary" : "text-muted-foreground",
+                  "relative flex h-15 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
+                  active ? "font-semibold text-foreground" : "text-muted-foreground",
                 )}
               >
+                {/* Onglet actif : un trait rouge en haut, comme un repère sur une barre. */}
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
-                    active && "bg-primary-soft text-primary-soft-foreground",
+                    "absolute top-0 h-[3px] w-10 rounded-b-full transition-colors",
+                    active ? "bg-primary" : "bg-transparent",
                   )}
-                >
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={active ? 2.25 : 1.75} />
-                </span>
+                />
+                <Icon aria-hidden="true" className="size-[1.375rem]" strokeWidth={active ? 2.25 : 1.75} />
                 {t(key)}
               </Link>
             </li>

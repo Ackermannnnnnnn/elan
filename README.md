@@ -15,6 +15,7 @@ Application web (mobile d'abord) : Next.js, TypeScript, Tailwind CSS, Supabase.
 | 4     | Base d'aliments (CIQUAL, Open Food Facts), recettes, plan de la semaine, courses — sans IA       | Terminée |
 | 5     | Programmes, séances, remplacement d'exercices, progression, séances sur mesure — sans IA         | Terminée |
 | 6     | Habitudes, rappels et notifications, application installable, export et suppression des données  | Terminée |
+| 7     | Refonte de l'interface et de la rapidité après un mois d'utilisation (voir `docs/DESIGN.md`)     | Terminée |
 
 Ce qui fonctionne aujourd'hui :
 
@@ -25,8 +26,9 @@ Ce qui fonctionne aujourd'hui :
 - **Calculateur** : métabolisme, maintien, objectif calorique, macros, durée
   estimée. Formules et seuils dans [`docs/CALCULS.md`](docs/CALCULS.md).
 - **IMC** sur l'accueil et dans Progrès (classe de l'OMS, fourchette saine, limites).
-- **Accueil** : calories restantes, macros, poids sur 30 jours, eau, pas,
-  calories et protéines des 14 derniers jours.
+- **Aujourd'hui** (accueil) : la séance du jour avec un grand bouton
+  « Démarrer » ou « Reprendre », la pesée en un geste, le menu du jour et
+  ce qui a déjà été mangé.
 - **Journal alimentaire** : repas par jour, aliments personnels créés depuis
   l'étiquette, quantités en grammes ou en portions, saisie rapide, modification,
   suppression, copie d'un repas d'un autre jour.
@@ -87,7 +89,7 @@ Ce qui fonctionne aujourd'hui :
   définitive du compte, protégée par le mot de passe.
 
 **Pas d'IA, pas de frais.** La photo de repas et les coachs IA demandent un
-service payant : ils ne sont pas activés et l'application l'indique clairement.
+service payant : ils ne sont pas activés et n'apparaissent pas dans l'interface.
 
 Le détail de ce qui a été vérifié, et comment, est dans [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
@@ -246,6 +248,10 @@ Un test vérifie que la base et le catalogue concordent.
 2. Renseigner les variables de `.env.example` dans **Settings → Environment
    Variables**, avec `NEXT_PUBLIC_SITE_URL` égal au domaine de production.
 3. Ajouter `https://<domaine>/auth/confirm` aux Redirect URLs de Supabase.
+4. Les fonctions tournent à Dublin (`vercel.json`, région `dub1`), à côté de
+   la base Supabase en Irlande (`eu-west-1`). Si la base est ailleurs, changer
+   cette région : chaque page fait plusieurs échanges avec la base, et la
+   distance entre les deux se paie à chaque fois.
 
 Utiliser un projet Supabase distinct pour la production et pour le développement.
 

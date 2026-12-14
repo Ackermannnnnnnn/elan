@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/forms/action-button";
-import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ROUTES } from "@/config/routes";
@@ -34,9 +33,8 @@ export default async function RecipesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t("title")}
-        lead={t("lead")}
+      <NutritionTabs
+        current="recipes"
         action={
           <Button asChild>
             <Link href={ROUTES.recipeNew}>
@@ -46,7 +44,6 @@ export default async function RecipesPage() {
           </Button>
         }
       />
-      <NutritionTabs current="recipes" />
 
       <div className="flex flex-col gap-5">
         {missingStarters > 0 ? (

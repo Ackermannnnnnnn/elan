@@ -30,11 +30,11 @@
   },
   "Nav": {
     "label": "Navigation principale",
-    "home": "Accueil",
-    "nutrition": "Nutrition",
-    "training": "Entraînement",
+    "home": "Aujourd'hui",
+    "nutrition": "Cuisine",
+    "training": "Séances",
     "progress": "Progrès",
-    "profile": "Profil",
+    "profile": "Profil et réglages",
     "skipToContent": "Aller au contenu"
   },
   "Auth": {
@@ -644,7 +644,9 @@
       "reached": "Objectif atteint",
       "progress": "{percent} % du chemin",
       "start": "Départ : {weight} kg",
-      "notEnough": "Pas encore assez de pesées"
+      "notEnough": "Pas encore assez de pesées",
+      "sinceShort": "{change} kg depuis le départ",
+      "perWeekShort": "{rate} kg/sem."
     },
     "trend": {
       "insufficient_data": "Il faut au moins 6 pesées réparties sur 3 semaines pour lire une tendance. Tu en as {count} sur les 4 dernières semaines.",
@@ -709,7 +711,10 @@
       "since": "depuis le {date}",
       "target": "vers {weight} kg"
     },
-    "habitsLink": "Habitudes"
+    "habitsLink": "Habitudes",
+    "weighedToday": "Pesée du jour enregistrée.",
+    "otherDate": "Autre date ou note",
+    "bmiTitle": "IMC"
   },
   "Nutrition": {
     "title": "Nutrition",
@@ -855,10 +860,10 @@
       "allergensHint": "Coche ce qu'indique l'étiquette, traces comprises. Ceux que révèle le nom de l'aliment sont ajoutés d'office, par prudence."
     },
     "tabs": {
-      "label": "Rubriques de la nutrition",
+      "label": "Rubriques de la cuisine",
       "diary": "Journal",
       "recipes": "Recettes",
-      "plan": "Plan de la semaine",
+      "plan": "Menu",
       "shopping": "Courses",
       "foods": "Aliments"
     },
@@ -1025,7 +1030,7 @@
     "targets": "Objectif quotidien : {kcal} kcal et {protein} g de protéines.",
     "missingSlots": "Aucune de tes recettes ne convient pour : {slots}. Leur part de la journée est répartie sur les autres repas.",
     "dayKcal": "{value} kcal",
-    "dayProtein": "{value} g prot.",
+    "dayProtein": "· {value} g de protéines",
     "offTarget": "Assez loin de l'objectif de {target} kcal ce jour-là.",
     "lowProtein": "Protéines en dessous de 80 % de l'objectif.",
     "dayEmpty": "Aucun repas prévu.",
@@ -1046,7 +1051,11 @@
       "recipes": "{count, plural, =0 {Aucune recette compatible avec tes préférences.} one {# recette compatible avec tes préférences.} other {# recettes compatibles avec tes préférences.}}",
       "excluded": "{count, plural, one {# recette écartée (allergie, régime, ingrédient exclu ou temps de préparation).} other {# recettes écartées (allergie, régime, ingrédient exclu ou temps de préparation).}}",
       "goRecipes": "Ajouter des recettes"
-    }
+    },
+    "shoppingShort": "Courses",
+    "days": "Jours de la semaine",
+    "logNamed": "J'ai mangé « {name} » (ajouter au journal)",
+    "removeShort": "Retirer ce repas"
   },
   "Shopping": {
     "title": "Liste de courses",
@@ -1077,7 +1086,8 @@
       "budget": "Budget hebdomadaire",
       "noBudget": "Non défini",
       "over": "{value} au-dessus du budget",
-      "under": "{value} sous le budget"
+      "under": "{value} sous le budget",
+      "estimated": "{value} estimés"
     },
     "pricesHint": "Aucun prix n'est inventé : seuls ceux que tu saisis sont additionnés.",
     "aisle": {
@@ -1105,10 +1115,11 @@
       "namePlaceholder": "Papier toilette, café…",
       "quantity": "Quantité",
       "submit": "Ajouter à la liste"
-    }
+    },
+    "itemOptions": "Options pour « {name} »"
   },
   "Training": {
-    "title": "Entraînement",
+    "title": "Séances",
     "lead": "Ton programme de la semaine, tes séances et tes progrès.",
     "programSummary": "{goal} · {level} · {sessions} séances de {minutes} min par semaine",
     "editProgram": "Modifier le programme",
@@ -1217,7 +1228,9 @@
       "point3": "Chaque exercice peut être remplacé, chaque séance déplacée.",
       "action": "Créer mon programme",
       "custom": "Composer ma propre séance",
-      "or": "Tu préfères choisir toi-même tes exercices ?"
+      "or": "Tu préfères choisir toi-même tes exercices ?",
+      "titleShort": "Pas encore de programme",
+      "leadShort": "Réponds à quelques questions et ton programme est prêt. Ou compose tes séances toi-même."
     },
     "aiOff": {
       "title": "Coach sportif IA : non activé",
@@ -1287,7 +1300,7 @@
       "updateSet": "Corriger la série {number}",
       "addSet": "Ajouter une série",
       "removeSet": "Retirer une série",
-      "previous": "La dernière fois : {sets}",
+      "previous": "Dernière fois : {sets}",
       "setWeighted": "{weight} {unit} × {reps}",
       "setBodyweight": "{reps} rép.",
       "setTimed": "{seconds} s",
@@ -1360,7 +1373,12 @@
       "allDone": "Séance terminée !",
       "allDoneHint": "Toutes les séries prévues sont faites.",
       "backToSession": "Revenir à la séance",
-      "goFinish": "Terminer la séance"
+      "goFinish": "Terminer la séance",
+      "pausedShort": "Séance en pause : le chrono est arrêté.",
+      "targetReps": "{sets} × {min}–{max} rép.",
+      "targetSeconds": "{sets} × {min}–{max} s",
+      "addSetShort": "Série",
+      "more": "Plus"
     },
     "history": {
       "title": "Historique",
@@ -1395,11 +1413,12 @@
       "previous": "Semaine précédente",
       "next": "Semaine suivante",
       "current": "Revenir à cette semaine",
-      "range": "Semaine du {from} au {to}"
+      "range": "Semaine du {from} au {to}",
+      "thisWeek": "Cette semaine"
     },
     "entry": {
       "done": "Faite",
-      "active": "En cours",
+      "active": "Séance en cours",
       "planned": "Planifiée",
       "moved": "Déplacée — prévue {day}",
       "added": "Ajoutée",
@@ -1410,7 +1429,8 @@
       "doNow": "La faire maintenant",
       "restore": "Rétablir",
       "addOnDay": "Ajouter une séance le {date}",
-      "view": "Voir"
+      "view": "Voir",
+      "paused": "Séance en pause"
     },
     "onDemand": {
       "title": "Séances à la demande",
@@ -1599,7 +1619,7 @@
       "back": "Retour à la séance"
     },
     "rest": {
-      "label": "Repos {value}",
+      "label": "{value}",
       "change": "Changer le repos de « {name} » (actuellement {value})",
       "choose": "Temps de repos",
       "none": "Aucun"
@@ -1610,7 +1630,9 @@
       "choose": "Nouveau jour pour « {name} »",
       "to": "Déplacer « {name} » au {date}",
       "other": "Autre date…"
-    }
+    },
+    "myWorkouts": "Mes séances types",
+    "startNamed": "Démarrer « {name} »"
   },
   "Bmi": {
     "title": "IMC (indice de masse corporelle)",
@@ -1833,6 +1855,56 @@
       "title": "Fin de repos : ça marche !",
       "body": "Pendant tes séances, la fin du repos arrivera comme ça, même téléphone verrouillé.",
       "bodyWithDetail": "{detail}"
+    }
+  },
+  "Today": {
+    "session": {
+      "aria": "Séance du jour",
+      "today": "Séance du jour",
+      "inProgress": "Séance en cours",
+      "paused": "Séance en pause",
+      "resume": "Reprendre la séance",
+      "start": "Démarrer",
+      "starting": "Démarrage…",
+      "exercises": "{count, plural, one {# exercice} other {# exercices}}",
+      "minutes": "~{minutes} min",
+      "doneLabel": "Séance faite",
+      "wellDone": "Bien joué. Rien d'autre de prévu cette semaine.",
+      "summary": "Voir le bilan",
+      "restLabel": "Pas de séance prévue",
+      "rest": "Jour de repos",
+      "next": "Prochaine : {day}, {name}",
+      "free": "Faire une séance libre",
+      "noProgramLabel": "Entraînement",
+      "noProgram": "Pas encore de programme",
+      "createProgram": "Créer mon programme"
+    },
+    "weight": {
+      "title": "Poids",
+      "details": "Progrès",
+      "today": "Pesé aujourd'hui",
+      "last": "Dernière pesée le {date}",
+      "change": "{sign}{value} kg en 7 jours (moyenne)",
+      "none": "Aucune pesée pour l'instant.",
+      "inputLabel": "Poids du jour, en kg",
+      "placeholder": "Ton poids",
+      "save": "Enregistrer",
+      "saving": "…",
+      "error": "Poids invalide",
+      "stable": "Stable sur 7 jours (moyenne)"
+    },
+    "menu": {
+      "title": "Au menu",
+      "week": "Semaine",
+      "noPlan": "Pas de menu cette semaine.",
+      "nothingToday": "Rien de prévu aujourd'hui.",
+      "toBuy": "{count, plural, one {# article à acheter} other {# articles à acheter}}"
+    },
+    "eaten": {
+      "title": "Mangé aujourd'hui",
+      "journal": "Journal",
+      "of": "sur {target} kcal",
+      "add": "Ajouter un aliment"
     }
   }
 }

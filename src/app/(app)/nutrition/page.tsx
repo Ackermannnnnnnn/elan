@@ -2,10 +2,9 @@ import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { listDiary, listMealCategories } from "@/data/nutrition";
 import { getOwnPreferences, getTargetsOn } from "@/data/plan";
 import { getToday } from "@/data/profile";
@@ -69,7 +68,6 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
 
   return (
     <>
-      <PageHeader title={t("title")} />
       <NutritionTabs current="diary" />
 
       <div className="mb-5 flex items-center justify-between gap-2">
@@ -100,88 +98,79 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
         )}
       </div>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3">
         <Card>
-          <CardHeader>
-            <CardTitle>{t("summary.title")}</CardTitle>
-          </CardHeader>
           <DaySummary totals={totals} targets={targets} />
         </Card>
 
-        {categories.map((category) => {
-          const items = entries.filter((entry) => entry.category_id === category.id);
-          const subtotal = sumMacros(items.map(toMacros));
-          const name = categoryName(category);
-          return (
-            <section
-              key={category.id}
-              className="overflow-hidden rounded-card border border-border bg-surface"
-            >
-              <header className="flex items-center justify-between gap-3 px-5 pt-4 pb-3 sm:px-6">
-                <div>
-                  <h2 className="text-lg font-semibold">{name}</h2>
-                  {items.length > 0 ? (
-                    <p className="text-sm text-muted-foreground tabular-nums">
-                      {t("category.subtotal", { value: number(subtotal.kcal) })}
-                    </p>
-                  ) : null}
-                </div>
-                <Button asChild variant="secondary" size="sm">
-                  <Link
-                    href={addUrl({ date, category: category.id })}
-                    aria-label={t("category.addTo", { category: name })}
-                  >
-                    <Plus aria-hidden="true" />
-                    {t("category.add")}
-                  </Link>
-                </Button>
-              </header>
+        <div className="overflow-hidden rounded-card bg-surface">
+          {categories.map((category) => {
+            const items = entries.filter((entry) => entry.category_id === category.id);
+            const subtotal = sumMacros(items.map(toMacros));
+            const name = categoryName(category);
+            return (
+              <section key={category.id} className="border-t border-border first:border-t-0">
+                <header className="flex items-center justify-between gap-3 py-1.5 pr-2 pl-4">
+                  <h2 className="flex items-baseline gap-2 text-base font-bold">
+                    <span className="text-kitchen">{name}</span>
+                    {items.length > 0 ? (
+                      <span className="text-sm font-normal text-muted-foreground tabular-nums">
+                        {t("category.subtotal", { value: number(subtotal.kcal) })}
+                      </span>
+                    ) : null}
+                  </h2>
+                  <Button asChild variant="ghost" size="icon">
+                    <Link
+                      href={addUrl({ date, category: category.id })}
+                      aria-label={t("category.addTo", { category: name })}
+                    >
+                      <Plus aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </header>
 
-              {items.length === 0 ? (
-                <p className="px-5 pb-4 text-[0.9375rem] text-muted-foreground sm:px-6">
-                  {t("category.empty")}
-                </p>
-              ) : (
-                <ul className="border-t border-border">
-                  {items.map((entry) => (
-                    <li key={entry.id} className="border-b border-border last:border-b-0">
-                      <Link
-                        href={entryUrl(entry.id)}
-                        aria-label={t("entry.editLabel", { name: entry.description })}
-                        className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-surface-muted sm:px-6"
-                      >
-                        <span className="min-w-0">
-                          <span className="flex items-center gap-2">
-                            <span className="truncate font-medium">{entry.description}</span>
-                            {entry.is_estimate ? <Badge>{t("entry.estimate")}</Badge> : null}
+                {items.length > 0 ? (
+                  <ul>
+                    {items.map((entry) => (
+                      <li key={entry.id}>
+                        <Link
+                          href={entryUrl(entry.id)}
+                          aria-label={t("entry.editLabel", { name: entry.description })}
+                          className="flex items-center justify-between gap-4 px-4 pb-2.5 transition-colors hover:bg-surface-muted"
+                        >
+                          <span className="min-w-0">
+                            <span className="flex items-center gap-2">
+                              <span className="truncate font-medium">{entry.description}</span>
+                              {entry.is_estimate ? <Badge>{t("entry.estimate")}</Badge> : null}
+                            </span>
+                            <span className="block text-sm text-muted-foreground tabular-nums">
+                              {entry.recipe_id !== null && entry.servings !== null
+                                ? t("entry.servings", { count: entry.servings })
+                                : entry.servings !== null && entry.quantity_g === null
+                                  ? t("entry.quick")
+                                  : entry.servings !== null
+                                    ? t("entry.servings", { count: entry.servings })
+                                    : t("entry.grams", { value: number(entry.quantity_g ?? 0, 1) })}
+                              {", "}
+                              {t("entry.macros", {
+                                protein: number(entry.protein_g),
+                                carbs: number(entry.carbs_g),
+                                fat: number(entry.fat_g),
+                              })}
+                            </span>
                           </span>
-                          <span className="block text-sm text-muted-foreground tabular-nums">
-                            {entry.recipe_id !== null && entry.servings !== null
-                              ? t("entry.servings", { count: entry.servings })
-                              : entry.servings !== null && entry.quantity_g === null
-                                ? t("entry.quick")
-                                : entry.servings !== null
-                                  ? t("entry.servings", { count: entry.servings })
-                                  : t("entry.grams", { value: number(entry.quantity_g ?? 0, 1) })}
-                            {", "}
-                            {t("entry.macros", {
-                              protein: number(entry.protein_g),
-                              carbs: number(entry.carbs_g),
-                              fat: number(entry.fat_g),
-                            })}
+                          <span className="shrink-0 font-semibold tabular-nums">
+                            {number(entry.kcal)} kcal
                           </span>
-                        </span>
-                        <span className="shrink-0 font-semibold tabular-nums">
-                          {number(entry.kcal)} kcal
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          );
-        })}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            );
+          })}
+        </div>
 
         {isToday && preferences?.water_tracking_enabled !== false ? (
           <WaterCard
@@ -190,12 +179,6 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
           />
         ) : null}
 
-        <Card className="bg-surface-muted">
-          <CardHeader className="mb-1">
-            <CardTitle className="text-base">{t("aiOff.title")}</CardTitle>
-          </CardHeader>
-          <p className="text-[0.9375rem] text-muted-foreground">{t("aiOff.body")}</p>
-        </Card>
       </div>
     </>
   );

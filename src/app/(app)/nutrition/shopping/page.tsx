@@ -1,9 +1,8 @@
-import { Check, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
+import { Check, MoreHorizontal, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/forms/action-button";
-import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMealPlan } from "@/data/meal-plans";
@@ -78,7 +77,6 @@ export default async function ShoppingPage({ searchParams }: PageProps<"/nutriti
 
   const header = (
     <>
-      <PageHeader title={t("title")} lead={t("lead")} />
       <NutritionTabs current="shopping" />
       {navigation}
     </>
@@ -143,53 +141,32 @@ export default async function ShoppingPage({ searchParams }: PageProps<"/nutriti
     <>
       {header}
 
-      <Card className="mb-5">
-        <dl className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <dt className="text-sm text-muted-foreground">{t("summary.remaining")}</dt>
-            <dd className="text-xl font-semibold tabular-nums">
-              {t("summary.items", { count: remaining })}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">{t("summary.known")}</dt>
-            <dd className="text-xl font-semibold tabular-nums">{euros(totals.totalEur)}</dd>
-            <dd className="text-sm text-muted-foreground">
-              {totals.unpriced > 0
-                ? t("summary.unpriced", { count: totals.unpriced })
-                : t("summary.allPriced")}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">{t("summary.budget")}</dt>
-            <dd className="text-xl font-semibold tabular-nums">
-              {budget === null ? t("summary.noBudget") : euros(budget)}
-            </dd>
-            {budget !== null && totals.priced > 0 ? (
-              <dd
-                className={cn(
-                  "text-sm",
-                  totals.totalEur > budget ? "text-destructive" : "text-muted-foreground",
-                )}
-              >
-                {totals.totalEur > budget
-                  ? t("summary.over", { value: euros(totals.totalEur - budget) })
-                  : t("summary.under", { value: euros(budget - totals.totalEur) })}
-              </dd>
-            ) : null}
-          </div>
-        </dl>
-        <p className="mt-4 text-sm text-muted-foreground">{t("pricesHint")}</p>
-      </Card>
+      <p className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-condensed text-2xl font-extrabold">
+          {t("summary.items", { count: remaining })}
+        </span>
+        {totals.priced > 0 ? (
+          <span className="text-sm text-muted-foreground tabular-nums">
+            {t("summary.estimated", { value: euros(totals.totalEur) })}
+            {budget !== null
+              ? ` · ${
+                  totals.totalEur > budget
+                    ? t("summary.over", { value: euros(totals.totalEur - budget) })
+                    : t("summary.under", { value: euros(budget - totals.totalEur) })
+                }`
+              : ""}
+          </span>
+        ) : null}
+      </p>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3">
         {groups.map((group) => (
           <section
             key={group.key}
             aria-labelledby={`aisle-${group.key}`}
-            className="overflow-hidden rounded-card border border-border bg-surface"
+            className="overflow-hidden rounded-card bg-surface"
           >
-            <h2 id={`aisle-${group.key}`} className="px-5 pt-4 pb-2 text-lg font-semibold sm:px-6">
+            <h2 id={`aisle-${group.key}`} className="px-4 pt-3 pb-1.5 text-base font-bold text-kitchen">
               {t(`aisle.${group.key}`)}
             </h2>
             <ul className="border-t border-border">
@@ -200,12 +177,12 @@ export default async function ShoppingPage({ searchParams }: PageProps<"/nutriti
           </section>
         ))}
 
-        <Card>
-          <CardHeader className="mb-4">
-            <CardTitle>{t("manual.title")}</CardTitle>
-          </CardHeader>
-          <ManualItemForm action={addManualItemAction.bind(null, week)} />
-        </Card>
+        <details className="rounded-card bg-surface">
+          <summary className="cursor-pointer px-4 py-3.5 font-semibold">{t("manual.title")}</summary>
+          <div className="px-4 pb-4">
+            <ManualItemForm action={addManualItemAction.bind(null, week)} />
+          </div>
+        </details>
 
         <div className="flex flex-col gap-2">
           <ActionButton
@@ -230,33 +207,50 @@ async function ShoppingRow({ item, quantity }: { item: ShoppingItem; quantity: s
   return (
     <li
       className={cn(
-        "border-b border-border px-5 py-3 last:border-b-0 sm:px-6",
-        item.already_owned && "opacity-70",
+        "border-t border-border px-3 py-1.5 first:border-t-0",
+        item.already_owned && "opacity-60",
       )}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-2">
         <ActionButton
           action={toggleCheckedAction.bind(null, item.id, !item.is_checked)}
           pendingLabel=""
-          variant={item.is_checked ? "primary" : "secondary"}
+          variant="ghost"
           size="icon"
           aria-label={
             item.is_checked ? t("uncheck", { name: item.name }) : t("check", { name: item.name })
           }
           aria-pressed={item.is_checked}
-          className="size-9"
+          className="shrink-0"
         >
-          <Check aria-hidden="true" className={item.is_checked ? undefined : "opacity-0"} />
+          <span
+            aria-hidden="true"
+            className={cn(
+              "flex size-6 items-center justify-center rounded-full border-2",
+              item.is_checked ? "border-kitchen bg-kitchen text-primary-foreground" : "border-border-strong",
+            )}
+          >
+            {item.is_checked ? <Check className="size-4" strokeWidth={3} /> : null}
+          </span>
         </ActionButton>
         <div className="min-w-0 flex-1">
-          <p className={cn("font-medium", item.is_checked && "text-muted-foreground line-through")}>
+          <p className={cn("leading-snug font-medium", item.is_checked && "text-muted-foreground line-through")}>
             {item.name}
           </p>
           <p className="text-sm text-muted-foreground tabular-nums">
             {quantity}
+            {price ? ` · ${price} €` : ""}
             {item.already_owned ? ` · ${t("owned")}` : ""}
           </p>
-          <div className="mt-2 flex flex-wrap items-start gap-2">
+        </div>
+        <details className="group relative shrink-0">
+          <summary
+            aria-label={t("itemOptions", { name: item.name })}
+            className="flex size-11 cursor-pointer list-none items-center justify-center rounded-control text-muted-foreground hover:bg-surface-muted [&::-webkit-details-marker]:hidden"
+          >
+            <MoreHorizontal aria-hidden="true" className="size-5" />
+          </summary>
+          <div className="absolute right-0 z-10 mt-1 flex w-64 flex-col gap-2 rounded-card border border-border bg-surface p-3 shadow-lg">
             <PriceForm
               id={item.id}
               initial={price}
@@ -268,6 +262,7 @@ async function ShoppingRow({ item, quantity }: { item: ShoppingItem; quantity: s
               pendingLabel={tCommon("saving")}
               variant="ghost"
               size="sm"
+              className="justify-start"
             >
               {item.already_owned ? t("notOwned") : t("markOwned")}
             </ActionButton>
@@ -277,13 +272,14 @@ async function ShoppingRow({ item, quantity }: { item: ShoppingItem; quantity: s
                 pendingLabel={tCommon("deleting")}
                 variant="ghost"
                 size="sm"
-                aria-label={tCommon("removeItem", { item: item.name })}
+                className="justify-start text-destructive"
               >
                 <Trash2 aria-hidden="true" />
+                {tCommon("removeItem", { item: item.name })}
               </ActionButton>
             ) : null}
           </div>
-        </div>
+        </details>
       </div>
     </li>
   );

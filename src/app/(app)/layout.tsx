@@ -5,7 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { BottomNav, SidebarNav } from "@/components/layout/main-nav";
 import { PageSkeleton } from "@/components/layout/page-header";
-import { UserChip, UserChipSkeleton } from "@/components/layout/user-chip";
+import { UserAvatarLink, UserChip, UserChipSkeleton } from "@/components/layout/user-chip";
 import { ROUTES } from "@/config/routes";
 import { getOwnProfile } from "@/data/profile";
 import { ServiceWorkerRegistrar } from "@/features/notifications/service-worker";
@@ -43,6 +43,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         </Link>
         <SidebarNav />
         <div className="mt-auto border-t border-border pt-4">
+          {/* Profil et réglages (le profil n'est plus un onglet). */}
           <Suspense fallback={<UserChipSkeleton />}>
             <UserChip />
           </Suspense>
@@ -51,15 +52,18 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
 
       <div className="flex min-w-0 flex-col">
         {/* En-tête — mobile */}
-        <header className="flex h-14 items-center border-b border-border bg-surface px-4 lg:hidden">
+        <header className="flex h-13 items-center justify-between bg-background px-4 pt-[env(safe-area-inset-top)] lg:hidden">
           <Link href={ROUTES.home} className="rounded-control">
-            <Logo />
+            <Logo compact />
           </Link>
+          <Suspense fallback={<span className="size-11" />}>
+            <UserAvatarLink label={t("profile")} />
+          </Suspense>
         </header>
 
         <main
           id="content"
-          className="mx-auto w-full max-w-4xl flex-1 px-4 pt-7 pb-28 sm:px-6 lg:px-12 lg:pt-12 lg:pb-16"
+          className="mx-auto w-full max-w-3xl flex-1 px-4 pt-2 pb-28 sm:px-6 lg:px-12 lg:pt-12 lg:pb-16"
         >
           <Suspense fallback={<PageSkeleton />}>
             <AuthGate>{children}</AuthGate>

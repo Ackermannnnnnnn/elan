@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const PRIMARY = "#2336d9";
+const PRIMARY = "#d4301f";
 const OUT = join(import.meta.dirname, "..", "public", "icons");
 mkdirSync(OUT, { recursive: true });
 

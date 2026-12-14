@@ -1,5 +1,6 @@
 import "server-only";
 import { randomInt } from "node:crypto";
+import { cache } from "react";
 import {
   type Diet,
   type GeneratedPlan,
@@ -74,7 +75,8 @@ export async function getPlannerContext() {
   };
 }
 
-export async function getMealPlan(
+/** Plan de la semaine (mémorisé pour la requête : l'accueil et les courses le lisent tous deux). */
+export const getMealPlan = cache(async function getMealPlan(
   weekStart: IsoDate,
 ): Promise<{ plan: MealPlan; items: MealPlanItem[] } | null> {
   const { supabase, user } = await getDb();
@@ -97,7 +99,7 @@ export async function getMealPlan(
     .order("position", { ascending: true });
   if (itemsError) fail("getMealPlan.items", itemsError);
   return { plan, items };
-}
+});
 
 export type GenerationOutcome =
   | { ok: true; plan: GeneratedPlan }

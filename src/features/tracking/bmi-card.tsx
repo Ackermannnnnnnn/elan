@@ -22,10 +22,13 @@ export async function BmiCard({
   weightKg,
   heightCm,
   compact = false,
+  bare = false,
 }: {
   weightKg: number;
   heightCm: number;
   compact?: boolean;
+  /** Sans cadre ni titre (affiché dans un bloc repliable qui a déjà le sien). */
+  bare?: boolean;
 }) {
   const [t, format] = await Promise.all([getTranslations("Bmi"), getFormatter()]);
   const value = bmi(weightKg, heightCm);
@@ -34,11 +37,8 @@ export async function BmiCard({
   const number = (input: number) =>
     format.number(input, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-  return (
-    <Card>
-      <CardHeader className="mb-3">
-        <CardTitle className={compact ? "text-base" : undefined}>{t("title")}</CardTitle>
-      </CardHeader>
+  const body = (
+    <>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-3xl font-semibold tabular-nums">{number(value)}</span>
         <span className="font-semibold">{t(`category.${category}`)}</span>
@@ -71,6 +71,15 @@ export async function BmiCard({
         {t("range", { min: number(range.minKg), max: number(range.maxKg) })}
       </p>
       {compact ? null : <p className="mt-2 text-sm text-muted-foreground">{t("limits")}</p>}
+    </>
+  );
+  if (bare) return body;
+  return (
+    <Card>
+      <CardHeader className="mb-3">
+        <CardTitle className={compact ? "text-base" : undefined}>{t("title")}</CardTitle>
+      </CardHeader>
+      {body}
     </Card>
   );
 }

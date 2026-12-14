@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8", className)}>
-      <rect width="32" height="32" rx="9" className="fill-primary" />
+      <rect width="32" height="32" rx="8" className="fill-primary" />
       <path
         d="M9 21.5 23 10.5"
         fill="none"
@@ -17,11 +17,18 @@ function LogoMark({ className }: { className?: string }) {
   );
 }
 
-function Logo({ className }: { className?: string }) {
+function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark />
-      <span className="font-display text-xl font-bold tracking-tight">{APP_NAME}</span>
+    <span className={cn("inline-flex items-center gap-2", className)}>
+      <LogoMark className={compact ? "size-7" : undefined} />
+      <span
+        className={cn(
+          "font-condensed font-extrabold tracking-tight",
+          compact ? "text-lg" : "text-xl",
+        )}
+      >
+        {APP_NAME}
+      </span>
     </span>
   );
 }

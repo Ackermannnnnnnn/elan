@@ -48,3 +48,27 @@ export function UserChipSkeleton() {
     </div>
   );
 }
+
+/** Avatar de l'en-tête mobile : mène au profil et aux réglages. */
+export async function UserAvatarLink({ label }: { label: string }) {
+  const user = await getSessionUser();
+  if (!user) return null;
+  const profile = await getOwnProfile().catch(() => null);
+  const name = profile?.display_name ?? user.email ?? "";
+  const initial = name.trim().charAt(0).toUpperCase() || "?";
+  return (
+    <Link
+      href={ROUTES.profile}
+      aria-label={label}
+      title={label}
+      className="flex size-11 items-center justify-center rounded-full"
+    >
+      <span
+        aria-hidden="true"
+        className="flex size-8 items-center justify-center rounded-full bg-ink font-condensed text-sm font-bold text-ink-foreground"
+      >
+        {initial}
+      </span>
+    </Link>
+  );
+}

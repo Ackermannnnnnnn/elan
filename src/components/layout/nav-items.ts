@@ -1,17 +1,20 @@
-import { Dumbbell, House, TrendingUp, UserRound, Utensils, type LucideIcon } from "lucide-react";
+import { CalendarCheck, ChefHat, Dumbbell, TrendingUp, type LucideIcon } from "lucide-react";
 import { ROUTES } from "@/config/routes";
 
-export type NavKey = "home" | "nutrition" | "training" | "progress" | "profile";
+export type NavKey = "home" | "nutrition" | "training" | "progress";
 
-export type NavItem = { key: NavKey; href: string; icon: LucideIcon };
+/** `section` : préfixe des pages de l'onglet (l'onglet Cuisine ouvre le menu de la semaine). */
+export type NavItem = { key: NavKey; href: string; section: string; icon: LucideIcon };
 
-/** Les cinq sections, dans le même ordre sur mobile et sur ordinateur. */
+/**
+ * Quatre onglets, dans l'ordre d'usage : la journée, la salle, la cuisine, les
+ * progrès. Le profil (réglages) est derrière l'avatar, en haut de l'écran.
+ */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { key: "home", href: ROUTES.home, icon: House },
-  { key: "nutrition", href: ROUTES.nutrition, icon: Utensils },
-  { key: "training", href: ROUTES.training, icon: Dumbbell },
-  { key: "progress", href: ROUTES.progress, icon: TrendingUp },
-  { key: "profile", href: ROUTES.profile, icon: UserRound },
+  { key: "home", href: ROUTES.home, section: ROUTES.home, icon: CalendarCheck },
+  { key: "training", href: ROUTES.training, section: ROUTES.training, icon: Dumbbell },
+  { key: "nutrition", href: ROUTES.mealPlan, section: ROUTES.nutrition, icon: ChefHat },
+  { key: "progress", href: ROUTES.progress, section: ROUTES.progress, icon: TrendingUp },
 ];
 
 export function isActivePath(pathname: string, href: string): boolean {

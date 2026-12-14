@@ -10,67 +10,91 @@
    Chaque couleur a un rôle ; les composants n'utilisent que ces rôles.
    -------------------------------------------------------------------------- */
 :root {
-  --background: #f4f5f8;
+  /* Craie, encre, acier : les matières de la salle. Un rouge « disque de 25 kg »
+     pour l'action principale, et une couleur par domaine, comme les disques de
+     compétition : bleu = poids, vert = cuisine, jaune = records. */
+  --background: #f1f2f4;
   --surface: #ffffff;
-  --surface-muted: #eaecf1;
-  --foreground: #11141b;
-  --muted-foreground: #586070;
-  --border: #dcdfe6;
-  --border-strong: #b9bfcb;
+  --surface-muted: #e7e9ed;
+  --foreground: #15171c;
+  --muted-foreground: #5b6270;
+  --border: #dde0e5;
+  --border-strong: #b8bdc7;
 
-  --primary: #2336d9;
-  --primary-hover: #1b2bb8;
+  --primary: #d4301f;
+  --primary-hover: #b52718;
   --primary-foreground: #ffffff;
-  --primary-soft: #e6e9fd;
-  --primary-soft-foreground: #1a2aa8;
+  --primary-soft: #fbe5e2;
+  --primary-soft-foreground: #9c2214;
+
+  /* Bloc « encre » : la séance du jour, le minuteur. */
+  --ink: #15171c;
+  --ink-foreground: #f6f7f9;
+  --ink-muted: #a4aab6;
+
+  --weight: #1f55d6;
+  --weight-soft: #e3eafc;
+  --kitchen: #1d8152;
+  --kitchen-soft: #def2e7;
+  --record: #c98a00;
+  --record-soft: #fbf0d4;
 
   --destructive: #c22f27;
   --destructive-soft: #fbe9e7;
-  --success: #17754f;
-  --success-soft: #e2f4ec;
+  --success: #1d8152;
+  --success-soft: #def2e7;
   --warning: #8f5a00;
   --warning-soft: #fdf1d8;
 
-  --ring: #2336d9;
+  --ring: #d4301f;
 
-  /* Graphiques : un accent (la donnée qui compte), un gris (le contexte).
-     Couleurs validées contre chaque surface (luminosité, contraste ≥ 3:1). */
-  --chart-accent: #2336d9;
+  --chart-accent: #1f55d6;
   --chart-context: #9aa1af;
   --chart-grid: #e6e8ed;
-  --chart-track: #dfe3fb;
+  --chart-track: #f3d3ce;
 
   color-scheme: light;
 }
 
 .dark {
-  --background: #0d0f14;
-  --surface: #161920;
-  --surface-muted: #1f232c;
-  --foreground: #eceef3;
-  --muted-foreground: #9aa2b1;
-  --border: #282d38;
-  --border-strong: #3d4453;
+  --background: #0f1114;
+  --surface: #181b20;
+  --surface-muted: #22262d;
+  --foreground: #eef0f3;
+  --muted-foreground: #9aa1ae;
+  --border: #2a2e36;
+  --border-strong: #3e434e;
 
-  --primary: #8493ff;
-  --primary-hover: #9dabff;
-  --primary-foreground: #0a0e2c;
-  --primary-soft: #1c2250;
-  --primary-soft-foreground: #c3caff;
+  --primary: #ff5a45;
+  --primary-hover: #ff7461;
+  --primary-foreground: #1a0603;
+  --primary-soft: #3a1611;
+  --primary-soft-foreground: #ffb3a8;
+
+  --ink: #23272f;
+  --ink-foreground: #f6f7f9;
+  --ink-muted: #a4aab6;
+
+  --weight: #7a9dff;
+  --weight-soft: #1b2645;
+  --kitchen: #5fcf95;
+  --kitchen-soft: #13301f;
+  --record: #f1bd3f;
+  --record-soft: #33270a;
 
   --destructive: #ff8177;
   --destructive-soft: #3a1714;
-  --success: #5fd0a0;
-  --success-soft: #11301f;
+  --success: #5fcf95;
+  --success-soft: #13301f;
   --warning: #f0b84a;
   --warning-soft: #33250a;
 
-  --ring: #8493ff;
+  --ring: #ff5a45;
 
-  --chart-accent: #7384f5;
+  --chart-accent: #7a9dff;
   --chart-context: #6b7382;
   --chart-grid: #262b35;
-  --chart-track: #232a5c;
+  --chart-track: #4a1f19;
 
   color-scheme: dark;
 }
@@ -95,19 +119,29 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-weight: var(--weight);
+  --color-weight-soft: var(--weight-soft);
+  --color-kitchen: var(--kitchen);
+  --color-kitchen-soft: var(--kitchen-soft);
+  --color-record: var(--record);
+  --color-record-soft: var(--record-soft);
   --color-chart-accent: var(--chart-accent);
   --color-chart-context: var(--chart-context);
   --color-chart-grid: var(--chart-grid);
   --color-chart-track: var(--chart-track);
 
   /* Deux rayons seulement : les contrôles (boutons, champs) et les cartes. */
-  --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
 
-  /* Titres et chiffres : Bricolage Grotesque. Texte courant : Hanken Grotesk.
-     Les deux sont auto-hébergées (aucune requête vers un service tiers). */
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Une seule famille, Archivo (auto-hébergée) : étroite et grasse pour les
+     titres et les chiffres (lisibles d'un coup d'œil, comme un tableau
+     d'affichage), normale pour le texte. */
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -124,16 +158,27 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
+    font-feature-settings: "tnum";
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-stretch: 80%;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
+}
+
+/* Chiffres et titres « tableau d'affichage ». */
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-feature-settings: "tnum";
+}
+
+@layer base {
 
   /* Focus clavier visible partout, y compris sur les éléments personnalisés. */
   :focus-visible {

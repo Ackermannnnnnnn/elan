@@ -3,15 +3,21 @@ import messages from "../../../messages/fr.json";
 import { isActivePath, NAV_ITEMS } from "./nav-items";
 
 describe("navigation", () => {
-  it("expose les cinq sections, toutes traduites", () => {
+  it("expose les quatre onglets, tous traduits", () => {
     expect(NAV_ITEMS.map((item) => item.key)).toEqual([
       "home",
-      "nutrition",
       "training",
+      "nutrition",
       "progress",
-      "profile",
     ]);
     for (const item of NAV_ITEMS) expect(messages.Nav[item.key]).toBeTruthy();
+  });
+
+  it("ouvre la cuisine sur le menu tout en couvrant toute la section", () => {
+    const kitchen = NAV_ITEMS.find((item) => item.key === "nutrition");
+    expect(kitchen?.href).toBe("/nutrition/plan");
+    expect(kitchen?.section).toBe("/nutrition");
+    expect(isActivePath("/nutrition/shopping", kitchen?.section ?? "")).toBe(true);
   });
 
   it("ne marque l'accueil actif que sur la page d'accueil", () => {

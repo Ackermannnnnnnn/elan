@@ -2,7 +2,6 @@ import { ChevronRight, Plus, ScanBarcode } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/config/routes";
 import { searchFoods } from "@/data/nutrition";
@@ -30,9 +29,8 @@ export default async function FoodsPage() {
 
   return (
     <>
-      <PageHeader
-        title={t("title")}
-        lead={t("lead")}
+      <NutritionTabs
+        current="foods"
         action={
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="secondary">
@@ -50,7 +48,6 @@ export default async function FoodsPage() {
           </div>
         }
       />
-      <NutritionTabs current="foods" />
 
       {own.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>

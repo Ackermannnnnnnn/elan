@@ -11,10 +11,12 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
-      <div>
-        <h1 className="text-[2rem] leading-[1.1] font-bold lg:text-[2.5rem]">{title}</h1>
-        {lead ? <p className="mt-2 max-w-[60ch] text-muted-foreground lg:text-lg">{lead}</p> : null}
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-8">
+      <div className="min-w-0">
+        <h1 className="font-condensed text-[2rem] leading-[1.05] font-extrabold lg:text-[2.5rem]">
+          {title}
+        </h1>
+        {lead ? <p className="mt-1 max-w-[60ch] text-[0.9375rem] text-muted-foreground">{lead}</p> : null}
       </div>
       {action}
     </header>

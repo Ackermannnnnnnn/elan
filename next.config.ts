@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   // derrière des <Suspense>.
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Revenir sur un onglet déjà ouvert dans les 30 dernières secondes est
+    // instantané (page gardée en mémoire). Toute modification (action serveur)
+    // vide ce cache : on ne voit jamais une donnée périmée après un changement.
+    staleTimes: { dynamic: 30 },
+  },
   logging: {
     // En développement, Next.js affiche les arguments des actions serveur dans
     // le terminal. Ils contiennent des mots de passe et des données de santé.
